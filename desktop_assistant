@@ -1,0 +1,74 @@
+import os
+import webbrowser
+from datetime import datetime
+
+print("=" * 50)
+print("        PYTHON DESKTOP ASSISTANT")
+print("Type 'help' to see all commands.")
+print("Type 'exit' to quit.")
+print("=" * 50)
+
+while True:
+    command = input("\nAssistant> ").lower().strip()
+
+    if command == "help":
+        print("""
+Available Commands
+------------------
+notepad      - Open Notepad
+calculator   - Open Calculator
+paint        - Open Paint
+chrome       - Open Google Chrome
+google       - Open Google
+youtube      - Open YouTube
+time         - Show Current Time
+date         - Show Today's Date
+ip           - Show IP Address
+system       - Show System Information
+files        - Show Current Folder Files
+clear        - Clear Screen
+exit         - Exit Assistant
+""")
+
+    elif command == "notepad":
+        os.system("notepad")
+
+    elif command == "calculator":
+        os.system("calc")
+
+    elif command == "paint":
+        os.system("mspaint")
+
+    elif command == "chrome":
+        os.system("start chrome")
+
+    elif command == "google":
+        webbrowser.open("https://www.google.com")
+
+    elif command == "youtube":
+        webbrowser.open("https://www.youtube.com")
+
+    elif command == "time":
+        print(datetime.now().strftime("%H:%M:%S"))
+
+    elif command == "date":
+        print(datetime.now().strftime("%d-%m-%Y"))
+
+    elif command == "ip":
+        os.system("ipconfig")
+
+    elif command == "system":
+        os.system("systeminfo")
+
+    elif command == "files":
+        os.system("dir")
+
+    elif command == "clear":
+        os.system("cls")
+
+    elif command == "exit":
+        print("Goodbye!")
+        break
+
+    else:
+        print("Unknown Command. Type 'help'.")
